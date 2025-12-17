@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Test - navidStore</title>
+    <link rel="stylesheet" href="/assets/index-b6leHKx_.css">
+    <style>
+        .test-box {
+            padding: 20px;
+            margin: 20px;
+            border: 2px solid #4f46e5;
+            background: linear-gradient(135deg, #4f46e5, #a855f7);
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+        }
+        .tailwind-test {
+            @apply bg-blue-500 text-white p-4 rounded-lg;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto">
+        <h1 class="text-4xl font-bold text-center my-8 text-blue-600">CSS Test Page</h1>
+        
+        <!-- Test Tailwind classes -->
+        <div class="bg-red-500 text-white p-6 rounded-lg m-4 text-center">
+            <h2 class="text-2xl font-semibold">Tailwind Classes Test</h2>
+            <p class="mt-2">If you see this with red background and white text, Tailwind is working!</p>
+        </div>
+        
+        <!-- Test custom CSS -->
+        <div class="test-box">
+            <h2 class="text-xl font-bold">Custom CSS Test</h2>
+            <p>This uses custom CSS for styling</p>
+        </div>
+        
+        <!-- Test component classes -->
+        <div class="card m-4 p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Card Component Test</h3>
+            <p class="text-gray-600">This should have card styling with shadow and rounded corners</p>
+        </div>
+        
+        <!-- Test grid layout -->
+        <div class="grid grid-cols-3 gap-4 m-4">
+            <div class="bg-green-500 text-white p-4 rounded text-center">Grid Item 1</div>
+            <div class="bg-blue-500 text-white p-4 rounded text-center">Grid Item 2</div>
+            <div class="bg-purple-500 text-white p-4 rounded text-center">Grid Item 3</div>
+        </div>
+        
+        <!-- Test responsive classes -->
+        <div class="bg-yellow-400 text-black p-4 m-4 rounded text-center md:bg-red-500 md:text-white">
+            <p class="text-sm md:text-lg">Responsive Test: Yellow on mobile, Red on desktop</p>
+        </div>
+    </div>
+    
+    <script>
+        console.log('CSS Test Page Loaded');
+        
+        // Test if CSS variables are working
+        const root = getComputedStyle(document.documentElement);
+        console.log('--navid-blue:', root.getPropertyValue('--navid-blue'));
+        console.log('--navid-gold:', root.getPropertyValue('--navid-gold'));
+        
+        // Test if computed styles are applied
+        const testElement = document.querySelector('.bg-red-500');
+        if (testElement) {
+            const bgColor = getComputedStyle(testElement).backgroundColor;
+            console.log('Background color of red box:', bgColor);
+        }
+    </script>
+</body>
+</html>
